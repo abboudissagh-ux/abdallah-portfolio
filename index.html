@@ -100,6 +100,39 @@
       <p class="skills-note"><span>NOTE /</span> <span data-en="Tools listed reflect exposure through training and practical labs; proficiency varies by tool." data-ar="تعكس الأدوات المذكورة خبرة استخدام ضمن التدريب والمختبرات العملية، ويختلف مستوى الإتقان من أداة لأخرى.">Tools listed reflect exposure through training and practical labs; proficiency varies by tool.</span></p>
     </section>
 
+
+    <section class="section section-wrap" id="dashboard">
+      <div class="section-heading reveal"><span class="section-index">03 / INTERACTIVE OVERVIEW</span><h2 data-en="Security work, <em>visualized.</em>" data-ar="العمل الأمني، <em>بصورة أوضح.</em>">Security work, <em>visualized.</em></h2><p data-en="Explore the tools represented across each focus area and switch between practical security workflows." data-ar="استكشف الأدوات ضمن مجالات التركيز، وتنقل بين مسارات العمل الأمني العملية.">Explore the tools represented across each focus area and switch between practical security workflows.</p></div>
+      <div class="insight-grid">
+        <article class="insight-panel panel reveal">
+          <div class="insight-top"><div><span class="micro-label">TOOLKIT / BREAKDOWN</span><h3>Tools by focus area</h3></div><span class="insight-chip">LIVE FROM PROFILE</span></div>
+          <p class="insight-description">A count of the tools listed in each category — not a proficiency or experience score.</p>
+          <div class="tool-chart" id="toolChart" role="img" aria-label="Count of listed tools by technical category">
+            <div class="chart-row" data-category="Offensive Security"><div class="chart-label"><span>Offensive Security</span><b>—</b></div><div class="chart-track"><i></i></div></div>
+            <div class="chart-row" data-category="SOC & Threat Detection"><div class="chart-label"><span>SOC &amp; Threat Detection</span><b>—</b></div><div class="chart-track"><i></i></div></div>
+            <div class="chart-row" data-category="Digital Forensics"><div class="chart-label"><span>Digital Forensics</span><b>—</b></div><div class="chart-track"><i></i></div></div>
+            <div class="chart-row" data-category="Programming & Data"><div class="chart-label"><span>Programming &amp; Data</span><b>—</b></div><div class="chart-track"><i></i></div></div>
+            <div class="chart-row" data-category="Frameworks & Concepts"><div class="chart-label"><span>Frameworks &amp; Concepts</span><b>—</b></div><div class="chart-track"><i></i></div></div>
+          </div>
+          <div class="chart-foot"><span>01</span><span>BASED ON VISIBLE TOOL TAGS</span><span>05</span></div>
+        </article>
+        <article class="insight-panel workflow-panel panel reveal">
+          <div class="insight-top"><div><span class="micro-label">WORKFLOW / EXPLORER</span><h3>How I approach security</h3></div><span class="workflow-status"><i></i> INTERACTIVE</span></div>
+          <div class="workflow-tabs" role="tablist" aria-label="Security workflow"><button class="workflow-tab active" type="button" role="tab" aria-selected="true" data-workflow="soc">SOC</button><button class="workflow-tab" type="button" role="tab" aria-selected="false" data-workflow="dfir">DFIR</button><button class="workflow-tab" type="button" role="tab" aria-selected="false" data-workflow="offensive">OFFENSIVE</button></div>
+          <div class="workflow-view" id="workflowView" aria-live="polite">
+            <div class="workflow-step"><span>01</span><div><b>Collect</b><small>Logs · telemetry · events</small></div><i>↘</i></div>
+            <div class="workflow-connector"></div>
+            <div class="workflow-step"><span>02</span><div><b>Correlate</b><small>SIEM · context · indicators</small></div><i>↘</i></div>
+            <div class="workflow-connector"></div>
+            <div class="workflow-step"><span>03</span><div><b>Investigate</b><small>Validate · scope · prioritize</small></div><i>↘</i></div>
+            <div class="workflow-connector"></div>
+            <div class="workflow-step"><span>04</span><div><b>Respond &amp; document</b><small>Escalate · contain · report</small></div><i>✓</i></div>
+          </div>
+          <p class="workflow-note">Select a focus to explore its typical sequence. These are illustrative workflows, not live system data.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="section section-wrap" id="experience">
       <div class="section-heading reveal"><span class="section-index">03 / EXPERIENCE & EDUCATION</span><h2 data-en="The path behind <em>the practice.</em>" data-ar="المسار وراء <em>التطبيق العملي.</em>">The path behind <em>the practice.</em></h2><p data-en="Freelance work, practical training and academic foundations." data-ar="العمل الحر والتدريب العملي والأساس الأكاديمي.">Freelance work, practical training and academic foundations.</p></div>
       <div class="timeline">
