@@ -3,7 +3,7 @@
   const search = $("searchInput"), grid = $("bookGrid"), loading = $("loadingState"), dataState = $("dataState");
   const empty = $("emptyState"), count = $("resultsCount"), sort = $("sortSelect"), langButton = $("languageToggle");
   let books = [], category = "all", lang = "ar", totalExpected = 1377, displayLimit = 24;
-  const categoryLabels = {"all":"كل التصنيفات","أدب":"أدب","روايات":"روايات","تاريخ":"تاريخ","سياسي":"سياسي","ثقافة عامة":"ثقافة عامة","متفرقات":"متفرقات","دينية":"دينية"};
+  const categoryLabels = {"all":{ar:"كل التصنيفات",en:"All categories"},"أدب":{ar:"أدب",en:"Literature"},"روايات":{ar:"روايات",en:"Novels"},"تاريخ":{ar:"تاريخ",en:"History"},"سياسي":{ar:"سياسي",en:"Politics"},"ثقافة عامة":{ar:"ثقافة عامة",en:"General culture"},"متفرقات":{ar:"متفرقات",en:"Miscellaneous"},"دينية":{ar:"دينية",en:"Religion"}};
   const norm = (s) => String(s ?? "").toLocaleLowerCase("ar").normalize("NFKC").replace(/[\u064B-\u065F\u0670]/g,"").trim();
   const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function render() {
@@ -19,7 +19,7 @@
     if (mode === "author-asc") rows.sort((a,b)=>String(a.author||"").localeCompare(String(b.author||""),"ar"));
     count.textContent = rows.length.toLocaleString(lang === "ar" ? "ar" : "en");
     $("totalRecords").textContent = "/ " + totalExpected.toLocaleString(lang === "ar" ? "ar" : "en");
-    $("activeCategory").textContent = categoryLabels[category] || category;
+    $("activeCategory").textContent = categoryLabels[category]?.[lang] || category;
     const visibleRows = rows.slice(0, displayLimit);
     grid.innerHTML = visibleRows.map(b => {
       const id = escapeHtml(b.id ?? "");
