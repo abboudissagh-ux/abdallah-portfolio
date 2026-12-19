@@ -15,3 +15,7 @@
 .detail-row small{font:9px var(--mono);color:var(--green);letter-spacing:1px}
 .detail-row p{margin:7px 0 0;color:#c3d2c7;font-size:12px;line-height:1.9;white-space:pre-wrap}
 #totalRecords{color:#6f8477}
+
+.load-more{display:block;margin:28px auto 0;padding:13px 22px;border:1px solid rgba(124,245,167,.35);background:rgba(124,245,167,.07);color:var(--green);font:10px var(--arabic);cursor:pointer;transition:.2s}
+.load-more:hover{background:rgba(124,245,167,.14);border-color:var(--green);transform:translateY(-2px)}
+.load-more span{margin-inline-start:12px;font-size:15px}
