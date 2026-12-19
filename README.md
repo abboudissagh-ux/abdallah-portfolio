@@ -1,26 +1,25 @@
-# Abdallah Gharaibeh — Cybersecurity Portfolio
+# ABDALLAH.SEC — Portfolio Redesign
 
-A bilingual (English/Arabic), responsive, terminal-inspired personal portfolio.
-
-## Preview locally
-Open `index.html` in your browser. No build tools are required.
-
-## Before publishing
-1. Replace the example GitHub and LinkedIn URLs with your actual profiles.
-2. Replace `your.email@example.com` with your public contact email.
-3. TryHackMe profile is currently set to `https://tryhackme.com/p/abboudissagh-ux`.
-4. Instagram is currently set to `https://www.instagram.com/abdallah_j_gharaibeh/`.
-5. Replace the starter project descriptions with completed projects and real repository links.
-6. Review the skills list so it accurately reflects your current proficiency.
-
-## Publish with GitHub Pages
-1. Create a GitHub repository named `your-username.github.io` (or any repository for a project site).
-2. Upload `index.html`, `style.css`, `script.js`, and `README.md` to the repository root.
-3. For a project repository: open **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
-4. Wait for GitHub Pages to publish and open the URL shown in the Pages settings.
+A responsive bilingual (English/Arabic) cybersecurity portfolio for Abdallah Gharaibeh.
 
 ## Files
-- `index.html` — page content and sections
-- `style.css` — responsive terminal-inspired styling
-- `script.js` — English/Arabic language switch and current year
-- GitHub Pages deployment restart - November 2026.
+- `index.html` — content and page structure
+- `style.css` — responsive dark/green visual system and motion
+- `script.js` — cinematic intro, language switch, mobile navigation and reveal effects
+- `profile.jpeg` — existing profile photo from the repository
+- `hf_20261219_134304_746c2e1d-a14e-4b80-b5f4-62b4ee57d648 (1).mp4` — existing cinematic intro video from the repository
+
+## Apply to GitHub Pages
+1. Download and extract this package.
+2. Keep the video filename exactly as provided, or update its `<source>` path in `index.html` if you rename it.
+3. Replace the existing `index.html`, `style.css`, and `script.js` in the repository root.
+4. Keep `profile.jpeg` and the MP4 in the repository root.
+5. Commit and push to the Pages branch.
+
+## Notes
+- The intro is muted by default to allow autoplay, has a Skip Intro control, and is shown once per browser session.
+- English is the default language; the header toggle switches the page to Arabic.
+- Project descriptions distinguish concepts, lab work and educational projects from production deployments.
+- Skill lists indicate exposure and do not claim equal proficiency across all tools.
+- The supplied CV dates and wording are preserved. Verify academic dates and any programme naming before final publication.
+- This is a static HTML/CSS/JS site; no build process or package installation is required.
