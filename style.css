@@ -455,38 +455,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent-cyan,#78d9f5
 }
 
 
-/* Interactive security overview: readable dashboard panels and responsive charts */
-#dashboard{scroll-margin-top:90px}
-.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
-.insight-panel{min-width:0;padding:clamp(20px,3vw,30px);border:1px solid rgba(120,170,220,.16);border-radius:18px;background:linear-gradient(145deg,rgba(13,22,39,.94),rgba(7,12,23,.96));box-shadow:0 18px 55px rgba(0,0,0,.18)}
-.insight-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
-.insight-top h3{font-size:clamp(17px,2vw,21px);line-height:1.35;margin:8px 0 0;color:#edf4ff}
-.insight-chip,.workflow-status{font:9px var(--mono);letter-spacing:.7px;color:#75e2c3;border:1px solid rgba(117,226,195,.2);background:rgba(117,226,195,.07);padding:7px 9px;border-radius:7px;white-space:nowrap}
-.workflow-status{color:#80cfff;border-color:rgba(128,207,255,.2);background:rgba(128,207,255,.07)}
-.workflow-status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#75e2c3;margin-right:5px;box-shadow:0 0 9px #75e2c3}
-.insight-description,.workflow-note{font-size:12px;line-height:1.75;color:#9eafc6;margin:0 0 22px}
-.tool-chart{display:grid;gap:18px}
-.chart-row{display:grid;gap:8px}
-.chart-label{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#d4deed}
-.chart-label b{font:12px var(--mono);color:#7edfc7}
-.chart-track{height:9px;border-radius:20px;background:rgba(135,163,199,.12);overflow:hidden}
-.chart-track i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#6bdcbf,#68c9f5 65%,#b49aff);transition:width .8s cubic-bezier(.2,.7,.2,1)}
-.chart-foot{display:flex;justify-content:space-between;margin-top:22px;padding-top:13px;border-top:1px solid rgba(135,163,199,.13);font:9px var(--mono);letter-spacing:.8px;color:#74869f}
-.workflow-tabs{display:flex;gap:7px;padding:5px;margin:17px 0 18px;border:1px solid rgba(135,163,199,.14);background:rgba(3,8,17,.62);border-radius:10px}
-.workflow-tab{flex:1;min-height:38px;border:1px solid transparent;border-radius:7px;background:transparent;color:#9aabc2;font:10px var(--mono);cursor:pointer;transition:.2s ease}
-.workflow-tab:hover{color:#fff;background:rgba(120,170,220,.08)}
-.workflow-tab.active{color:#07121b;background:linear-gradient(100deg,#76e2c3,#79cfff);font-weight:700;box-shadow:0 5px 18px rgba(105,207,255,.12)}
-.workflow-view{display:grid;gap:0}
-.workflow-step{display:flex;align-items:center;gap:12px;min-width:0;padding:12px;border:1px solid rgba(123,164,210,.16);border-radius:10px;background:rgba(12,22,38,.78)}
-.workflow-step>span{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:8px;color:#83d9f3;background:rgba(105,207,255,.1);font:11px var(--mono)}
-.workflow-step div{display:grid;gap:4px;min-width:0;flex:1}.workflow-step b{font-size:12px;color:#e5edf9}.workflow-step small{font-size:10px;color:#91a4bd;line-height:1.5}.workflow-step>i{font-style:normal;color:#7ce0c2;font-size:15px}
-.workflow-connector{height:13px;width:1px;margin-left:27px;background:linear-gradient(#69cfff,rgba(105,207,255,.12))}
-.workflow-note{font-size:10px;margin:16px 0 0}
-@media(max-width:850px){.insight-grid{grid-template-columns:1fr}.insight-panel{padding:22px}}
-@media(max-width:600px){#dashboard{scroll-margin-top:72px}.insight-grid{gap:12px}.insight-panel{padding:19px 16px;border-radius:14px}.insight-top{flex-wrap:wrap}.insight-chip,.workflow-status{font-size:8px}.chart-label{font-size:11px}.tool-chart{gap:16px}.workflow-tab{font-size:9px;min-height:40px}.workflow-step{padding:11px}.workflow-step b{font-size:12px}.workflow-step small{font-size:10px}}
-html[dir=rtl] .workflow-status i{margin-right:0;margin-left:5px}
-
-
 /* Intro refinement: keep the cinematic footage unobstructed */
 .intro-video{opacity:.96;filter:none}
 .intro-shade{
@@ -495,7 +463,7 @@ html[dir=rtl] .workflow-status i{margin-right:0;margin-left:5px}
 .intro-brand{
   position:absolute;
   left:50%;
-  bottom:clamp(88px,13vh,150px);
+  bottom:clamp(150px,23vh,230px);
   transform:translateX(-50%);
   width:min(92vw,760px);
   padding:16px 22px 14px;
@@ -512,7 +480,7 @@ html[dir=rtl] .workflow-status i{margin-right:0;margin-left:5px}
 .intro-wordmark{font-size:clamp(32px,5.2vw,58px);letter-spacing:-2px;margin:7px 0}
 .intro-progress{width:min(220px,45vw);margin:10px auto 8px}
 @media(max-width:680px){
-  .intro-brand{bottom:clamp(105px,17vh,145px);width:calc(100% - 28px);padding:13px 12px 11px;border-radius:11px}
+  .intro-brand{bottom:clamp(155px,25vh,205px);width:calc(100% - 28px);padding:13px 12px 11px;border-radius:11px}
   .intro-kicker,.intro-caption{font-size:7px;letter-spacing:1px;line-height:1.7}
   .intro-wordmark{font-size:clamp(30px,9vw,44px);letter-spacing:-1.5px;margin:5px 0}
   .intro-progress{margin:8px auto 5px}
