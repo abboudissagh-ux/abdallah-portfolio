@@ -1,167 +1,66 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const slides = [...document.querySelectorAll(".slide")];
-    const navButtons = [...document.querySelectorAll("[data-section]")];
-    const goButtons = [...document.querySelectorAll("[data-go]")];
-    const dots = [...document.querySelectorAll(".slide-dot")];
+(() => {
+  const intro = document.getElementById("intro");
+  const video = document.getElementById("introVideo");
+  const skip = document.getElementById("skipIntro");
+  const sound = document.getElementById("soundToggle");
+  const progress = document.getElementById("introProgress");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const currentPage = document.getElementById("current-page");
-    const sectionHeading = document.getElementById("section-heading");
-    const slideCurrent = document.getElementById("slide-current");
-    const previousButton = document.getElementById("previous-slide");
-    const nextButton = document.getElementById("next-slide");
-    const deck = document.getElementById("deck");
+  const closeIntro = () => {
+    intro.classList.add("done");
+    document.body.classList.remove("intro-active");
+    try { sessionStorage.setItem("abdallahIntroSeen", "1"); } catch (_) {}
+    video.pause();
+  };
 
-    const headings = {
-        home: "Welcome to my <span>digital space.</span>",
-        profile: "A little <span>about me.</span>",
-        expertise: "Technical skills &amp; <span>expertise.</span>",
-        education: "My academic <span>background.</span>",
-        work: "Practical security <span>experience.</span>",
-        links: "Find me <span>online.</span>",
-        contact: "Let's <span>connect.</span>"
-    };
-
-    const sectionNames = slides.map(slide => slide.id);
-    let activeIndex = 0;
-    let isAnimating = false;
-    let touchStartX = 0;
-
-    function updateNavigation(sectionId) {
-        navButtons.forEach(button => {
-            const isActive = button.dataset.section === sectionId;
-            button.classList.toggle("active", isActive);
-            if (isActive) button.setAttribute("aria-current", "page");
-            else button.removeAttribute("aria-current");
-        });
-
-        dots.forEach((dot, index) => {
-            dot.classList.toggle("active", index === activeIndex);
-        });
-    }
-
-    function showSlide(index, direction = "next") {
-        if (isAnimating) return;
-
-        const nextIndex = Math.max(0, Math.min(index, slides.length - 1));
-        if (nextIndex === activeIndex) return;
-
-        isAnimating = true;
-
-        const currentSlide = slides[activeIndex];
-        const nextSlide = slides[nextIndex];
-
-        currentSlide.classList.remove("active");
-        currentSlide.classList.add(
-            direction === "next" ? "leaving-next" : "leaving-prev"
-        );
-
-        window.setTimeout(() => {
-            currentSlide.classList.remove("leaving-next", "leaving-prev");
-
-            slides.forEach(slide => {
-                slide.classList.remove("active");
-            });
-
-            activeIndex = nextIndex;
-            nextSlide.classList.add("active");
-
-            const sectionId = nextSlide.id;
-            const title = nextSlide.dataset.title || sectionId.toUpperCase();
-
-            currentPage.textContent = title;
-            sectionHeading.innerHTML = headings[sectionId] || title;
-            slideCurrent.textContent = String(activeIndex + 1).padStart(2, "0");
-
-            updateNavigation(sectionId);
-            isAnimating = false;
-
-            if (window.location.hash !== `#${sectionId}`) {
-                history.replaceState(null, "", `#${sectionId}`);
-            }
-
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }, 260);
-    }
-
-    function goToSection(sectionId) {
-        const index = sectionNames.indexOf(sectionId);
-        if (index === -1 || index === activeIndex) return;
-
-        showSlide(index, index > activeIndex ? "next" : "prev");
-    }
-
-    navButtons.forEach(button => {
-        button.addEventListener("click", () => {
-            goToSection(button.dataset.section);
-        });
+  let alreadySeen = false;
+  try { alreadySeen = sessionStorage.getItem("abdallahIntroSeen") === "1"; } catch (_) {}
+  if (alreadySeen || reduceMotion) {
+    closeIntro();
+  } else {
+    video.addEventListener("timeupdate", () => {
+      if (video.duration) progress.style.width = `${(video.currentTime / video.duration) * 100}%`;
     });
+    video.addEventListener("ended", closeIntro);
+    video.addEventListener("error", () => setTimeout(closeIntro, 1800), { once: true });
+    const playPromise = video.play();
+    if (playPromise && playPromise.catch) playPromise.catch(() => setTimeout(closeIntro, 2200));
+    const fallback = setTimeout(closeIntro, 16000);
+    skip.addEventListener("click", () => { clearTimeout(fallback); closeIntro(); });
+  }
+  skip.addEventListener("click", closeIntro);
+  sound.addEventListener("click", () => {
+    video.muted = !video.muted;
+    sound.textContent = video.muted ? "SOUND OFF" : "SOUND ON";
+  });
 
-    goButtons.forEach(button => {
-        button.addEventListener("click", () => {
-            goToSection(button.dataset.go);
-        });
+  const langSwitch = document.getElementById("langSwitch");
+  let language = "en";
+  const setLanguage = (next) => {
+    language = next;
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+    langSwitch.textContent = next === "en" ? "عربي" : "EN";
+    document.querySelectorAll("[data-en][data-ar]").forEach((el) => {
+      el.innerHTML = el.dataset[next];
     });
+    document.title = next === "ar" ? "عبدالله غرايبة — ABDALLAH.SEC" : "ABDALLAH.SEC — Abdallah Gharaibeh";
+  };
+  langSwitch.addEventListener("click", () => setLanguage(language === "en" ? "ar" : "en"));
 
-    dots.forEach(dot => {
-        dot.addEventListener("click", () => {
-            const index = Number(dot.dataset.index);
-            showSlide(index, index > activeIndex ? "next" : "prev");
-        });
+  const menuToggle = document.getElementById("menuToggle");
+  const nav = document.querySelector(".main-nav");
+  menuToggle.addEventListener("click", () => nav.classList.toggle("open"));
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
     });
-
-    previousButton.addEventListener("click", () => {
-        showSlide((activeIndex - 1 + slides.length) % slides.length, "prev");
-    });
-
-    nextButton.addEventListener("click", () => {
-        showSlide((activeIndex + 1) % slides.length, "next");
-    });
-
-    document.addEventListener("keydown", event => {
-        const tag = event.target.tagName;
-        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-
-        if (event.key === "ArrowRight") {
-            showSlide((activeIndex + 1) % slides.length, "next");
-        }
-
-        if (event.key === "ArrowLeft") {
-            showSlide((activeIndex - 1 + slides.length) % slides.length, "prev");
-        }
-    });
-
-    deck.addEventListener("touchstart", event => {
-        touchStartX = event.changedTouches[0].screenX;
-    }, { passive: true });
-
-    deck.addEventListener("touchend", event => {
-        const touchEndX = event.changedTouches[0].screenX;
-        const difference = touchEndX - touchStartX;
-
-        if (Math.abs(difference) < 65) return;
-
-        if (difference < 0) {
-            showSlide((activeIndex + 1) % slides.length, "next");
-        } else {
-            showSlide((activeIndex - 1 + slides.length) % slides.length, "prev");
-        }
-    }, { passive: true });
-
-    // Open the section requested by a URL hash, if it exists.
-    const initialSection = window.location.hash.replace("#", "");
-    const initialIndex = sectionNames.indexOf(initialSection);
-
-    if (initialIndex > 0) {
-        slides.forEach(slide => slide.classList.remove("active"));
-        activeIndex = initialIndex;
-        slides[activeIndex].classList.add("active");
-
-        currentPage.textContent = slides[activeIndex].dataset.title;
-        sectionHeading.innerHTML = headings[initialSection];
-        slideCurrent.textContent = String(activeIndex + 1).padStart(2, "0");
-        updateNavigation(initialSection);
-    }
-
-    // Keep the copyright year current.
-    document.getElementById("year").textContent = new Date().getFullYear();
-});
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
