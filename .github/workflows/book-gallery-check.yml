@@ -1,0 +1,34 @@
+name: Validate Book Gallery
+on:
+  push:
+    branches: [main]
+    paths:
+      - "books.html"
+      - "books.css"
+      - "books.js"
+      - "books.json"
+      - ".github/workflows/book-gallery-check.yml"
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate catalogue data
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path("books.json").read_text(encoding="utf-8"))
+          books=data.get("books", [])
+          assert len(books)==1377, f"Expected 1377 records, got {len(books)}"
+          assert data.get("recordsMatchExpected") is True
+          assert all(book.get("id") and book.get("title") for book in books)
+          assert all("price" not in book for book in books)
+          print(f"Validated {len(books)} records")
+          PY
+      - name: Check JavaScript syntax
+        run: node --check books.js
