@@ -87,67 +87,6 @@
 
 
 
-  // Interactive dashboard: derive counts from the visible tool tags (not proficiency scores).
-  const chartRows = [...document.querySelectorAll(".chart-row")];
-  const skillCards = [...document.querySelectorAll(".skill-card")];
-  const chartCounts = skillCards.map(card => card.querySelectorAll(".skill-list span").length);
-  const maxTools = Math.max(1, ...chartCounts);
-  chartRows.forEach((row, index) => {
-    const count = chartCounts[index] || 0;
-    const number = row.querySelector(".chart-label b");
-    const bar = row.querySelector(".chart-track i");
-    if (number) number.textContent = String(count).padStart(2, "0");
-    if (bar) requestAnimationFrame(() => { bar.style.width = `${(count / maxTools) * 100}%`; });
-  });
-
-  const workflowData = {
-    soc: [
-      ["Collect", "Logs · telemetry · events"],
-      ["Correlate", "SIEM · context · indicators"],
-      ["Investigate", "Validate · scope · prioritize"],
-      ["Respond & document", "Escalate · contain · report"]
-    ],
-    dfir: [
-      ["Preserve", "Scope · isolate · maintain integrity"],
-      ["Acquire", "Images · artifacts · volatile data"],
-      ["Examine", "Timelines · traces · indicators"],
-      ["Report", "Findings · evidence · clear notes"]
-    ],
-    offensive: [
-      ["Scope", "Authorization · objectives · boundaries"],
-      ["Discover", "Assets · services · attack surface"],
-      ["Assess", "Validate weaknesses in a safe lab"],
-      ["Report", "Impact · evidence · remediation"]
-    ]
-  };
-  const workflowView = document.getElementById("workflowView");
-  const workflowTabs = [...document.querySelectorAll(".workflow-tab")];
-  const renderWorkflow = (key) => {
-    if (!workflowView || !workflowData[key]) return;
-    workflowView.replaceChildren();
-    workflowData[key].forEach(([title, detail], index) => {
-      const step = document.createElement("div");
-      step.className = "workflow-step";
-      const number = document.createElement("span"); number.textContent = String(index + 1).padStart(2, "0");
-      const copy = document.createElement("div");
-      const heading = document.createElement("b"); heading.textContent = title;
-      const note = document.createElement("small"); note.textContent = detail;
-      copy.append(heading, note);
-      const marker = document.createElement("i"); marker.textContent = index === 3 ? "✓" : "↘";
-      step.append(number, copy, marker);
-      workflowView.append(step);
-      if (index < 3) { const connector = document.createElement("div"); connector.className = "workflow-connector"; workflowView.append(connector); }
-    });
-  };
-  workflowTabs.forEach(tab => tab.addEventListener("click", () => {
-    workflowTabs.forEach(item => {
-      const active = item === tab;
-      item.classList.toggle("active", active);
-      item.setAttribute("aria-selected", String(active));
-    });
-    renderWorkflow(tab.dataset.workflow);
-  }));
-
   const langSwitch = document.getElementById("langSwitch");
   let language = "en";
   const setLanguage = (next) => {
