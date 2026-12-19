@@ -19,7 +19,7 @@
     closeIntro();
   } else {
     video.addEventListener("timeupdate", () => {
-      if (video.duration) progress.style.width = `${(video.currentTime / video.duration) * 100}%`;
+      if (video.duration && progress) progress.style.width = `${(video.currentTime / video.duration) * 100}%`;
     });
     video.addEventListener("ended", closeIntro);
     video.addEventListener("error", () => setTimeout(closeIntro, 1800), { once: true });
@@ -50,6 +50,7 @@
     eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
     code:'<path d="m8 8-5 4 5 4m8-8 5 4-5 4m-2-11-4 14"/>',
     lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
+    instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',
     pulse:'<path d="M2 12h4l3-7 5 14 3-7h5"/>'
   };
   const toolIcons = {
@@ -76,7 +77,7 @@
     const symbol = makeIcon(toolIcons[chip.textContent.trim()] || "shield", "tool-symbol");
     chip.prepend(symbol);
   });
-  const contactIcons = { "symbol-email":"file", "symbol-phone":"pulse", "symbol-github":"code", "symbol-thm":"shield" };
+  const contactIcons = { "symbol-email":"file", "symbol-phone":"pulse", "symbol-github":"code", "symbol-thm":"shield", "symbol-instagram":"instagram" };
   document.querySelectorAll(".contact-symbol").forEach((node) => {
     const key = Object.keys(contactIcons).find((item) => node.classList.contains(item));
     if (key) {
