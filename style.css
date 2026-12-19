@@ -314,3 +314,21 @@ body:before{
 .story-footer{height:40px;border-top:1px solid var(--terminal-line);border-bottom:0;font-size:8px;color:#647993}.story-footer i{color:var(--terminal-green);font-style:normal;margin-left:5px}
 html[dir=rtl] .story-sidebar{border-right:0;border-left:1px solid var(--terminal-line)}html[dir=rtl] .story-avatar span{left:auto;right:0}html[dir=rtl] .console-result{border-left:0;border-right:2px solid var(--terminal-cyan)}
 @media(max-width:700px){.story-section{padding:70px 0 15px}.story-body{grid-template-columns:1fr}.story-sidebar{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:20px;border-right:0;border-bottom:1px solid var(--terminal-line)}.story-avatar{grid-row:span 2;margin:0}.story-avatar span{font-size:7px}.story-side-line{margin:0}.story-side-status{grid-column:2;margin:0}.story-console{padding:20px 16px}.story-topbar,.story-footer{padding:0 12px;font-size:7px}.console-form{gap:6px}.console-form label{font-size:9px}.console-form input{font-size:11px}.console-form button{padding:9px}.story-footer span:first-child{max-width:60%}}
+
+
+/* Colour-coded tool marks and contact symbols */
+.skill-list span{display:inline-flex;align-items:center;gap:7px}
+.skill-list span .tool-symbol{display:inline-grid;place-items:center;width:15px;height:15px;flex:0 0 15px;border-radius:4px;font:700 10px/1 var(--mono);background:rgba(120,217,245,.10);color:var(--tool-color,#78d9f5);text-shadow:0 0 9px currentColor}
+.skill-card:nth-child(1) .tool-symbol{--tool-color:#ff9b72;background:rgba(255,155,114,.10)}
+.skill-card:nth-child(2) .tool-symbol{--tool-color:#70e3bf;background:rgba(112,227,191,.10)}
+.skill-card:nth-child(3) .tool-symbol{--tool-color:#8ec5ff;background:rgba(142,197,255,.10)}
+.skill-card:nth-child(4) .tool-symbol{--tool-color:#d0a6ff;background:rgba(208,166,255,.10)}
+.skill-card:nth-child(5) .tool-symbol{--tool-color:#f0c879;background:rgba(240,200,121,.10)}
+.contact-link{position:relative;padding-left:68px!important}
+.contact-symbol{position:absolute;left:19px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border-radius:10px;font-size:19px;font-weight:700;background:rgba(120,217,245,.1);color:#78d9f5;border:1px solid rgba(120,217,245,.2);text-shadow:0 0 12px currentColor}
+.symbol-phone{color:#79e3bc;background:rgba(121,227,188,.1);border-color:rgba(121,227,188,.2)}
+.symbol-github{color:#c1a6ff;background:rgba(193,166,255,.1);border-color:rgba(193,166,255,.2)}
+.symbol-thm{color:#ffbd78;background:rgba(255,189,120,.1);border-color:rgba(255,189,120,.2)}
+html[dir=rtl] .contact-link{padding-left:22px!important;padding-right:68px!important}
+html[dir=rtl] .contact-symbol{left:auto;right:19px}
+@media(max-width:600px){.contact-link{padding-left:62px!important}.contact-symbol{left:15px}html[dir=rtl] .contact-link{padding-right:62px!important}html[dir=rtl] .contact-symbol{right:15px}}
