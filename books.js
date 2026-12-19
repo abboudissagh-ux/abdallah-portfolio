@@ -17,7 +17,8 @@
     if (mode === "title-asc") rows.sort((a,b)=>String(a.title).localeCompare(String(b.title),"ar"));
     if (mode === "title-desc") rows.sort((a,b)=>String(b.title).localeCompare(String(a.title),"ar"));
     if (mode === "author-asc") rows.sort((a,b)=>String(a.author||"").localeCompare(String(b.author||""),"ar"));
-    count.textContent = rows.length.toLocaleString(lang === "ar" ? "ar" : "en");\n    $("totalRecords").textContent = "/ " + totalExpected.toLocaleString(lang === "ar" ? "ar" : "en");
+    count.textContent = rows.length.toLocaleString(lang === "ar" ? "ar" : "en");
+    $("totalRecords").textContent = "/ " + totalExpected.toLocaleString(lang === "ar" ? "ar" : "en");
     $("activeCategory").textContent = categoryLabels[category] || category;
     grid.innerHTML = rows.map(b => {
       const id = escapeHtml(b.id ?? "");
