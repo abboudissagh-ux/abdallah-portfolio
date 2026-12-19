@@ -56,7 +56,7 @@
   }
   async function lookupBook(book,panel){
     const status=panel.querySelector(".lookup-status");
-    if(metadataCache[book.id]){showMetadata(metadataCache[book.id],panel);return}
+    if(metadataCache[book.id]&&metadataCache[book.id].cover){showMetadata(metadataCache[book.id],panel);return}
     status.textContent=lang==="ar"?"جارٍ البحث في Google Books…":"Searching Google Books…";
     try{
       const url="https://www.googleapis.com/books/v1/volumes?q="+encodeURIComponent('"'+book.title+'"')+"&maxResults=10&printType=books";
@@ -70,7 +70,7 @@
       }
       if(!best||best.score<.72){status.textContent=lang==="ar"?"لم يظهر تطابق موثوق؛ لم نضف بيانات تخمينية.":"No reliable match found. No guessed data was added.";return}
       const info=best.info,images=info.imageLinks||{};
-      metadataCache[book.id]={score:best.score,matchedTitle:info.title||"",authors:info.authors||[],description:cleanDescription(info.description),cover:images.thumbnail||images.smallThumbnail||images.small||"",publisher:info.publisher||"",publishedDate:info.publishedDate||"",categories:info.categories||[],isbn:(info.industryIdentifiers||[]).map(x=>x.identifier),infoLink:info.infoLink||info.previewLink||"",source:"Google Books"};
+      metadataCache[book.id]={...(metadataCache[book.id]||{}),score:best.score,matchedTitle:info.title||"",authors:info.authors||metadataCache[book.id]?.authors||[],description:cleanDescription(info.description)||metadataCache[book.id]?.description||"",cover:images.thumbnail||images.smallThumbnail||images.small||metadataCache[book.id]?.cover||"",publisher:info.publisher||metadataCache[book.id]?.publisher||"",publishedDate:info.publishedDate||metadataCache[book.id]?.publishedDate||"",categories:info.categories||[],isbn:(info.industryIdentifiers||[]).map(x=>x.identifier),infoLink:metadataCache[book.id]?.infoLink||info.infoLink||info.previewLink||"",source:metadataCache[book.id]?.source||"Google Books"};
       saveCache();showMetadata(metadataCache[book.id],panel);render();
     }catch{status.textContent=lang==="ar"?"تعذر الاتصال بمصدر الكتب حالياً. حاول لاحقاً.":"Could not reach the book data source. Try again later."}
   }
