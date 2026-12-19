@@ -46,7 +46,7 @@
     status.textContent=strong?(lang==="ar"?"تطابق عنوان قوي — راجع بيانات الطبعة":"Strong title match — edition still needs review"):(lang==="ar"?"تطابق جزئي — تحقق من العنوان والطبعة":"Partial title match — verify title and edition");
     const author=meta.authors?.length?meta.authors.join("، "):(lang==="ar"?"غير متاح":"Not listed");
     content.innerHTML=(meta.cover?'<img class="metadata-cover" src="'+esc(meta.cover)+'" alt="Book cover" referrerpolicy="no-referrer">':"")+
-      '<div class="metadata-copy"><span class="metadata-source">GOOGLE BOOKS · '+Math.round(meta.score*100)+'% TITLE SIMILARITY</span><h3>'+esc(meta.matchedTitle)+'</h3><p><b>'+(lang==="ar"?"المؤلف: ":"Author: ")+'</b>'+esc(author)+'</p>'+
+      '<div class="metadata-copy"><span class="metadata-source">'+esc(meta.source||"GOOGLE BOOKS")+' · '+Math.round(meta.score*100)+'% TITLE SIMILARITY</span><h3>'+esc(meta.matchedTitle)+'</h3><p><b>'+(lang==="ar"?"المؤلف: ":"Author: ")+'</b>'+esc(author)+'</p>'+
       (meta.publisher?'<p><b>'+(lang==="ar"?"الناشر: ":"Publisher: ")+'</b>'+esc(meta.publisher)+'</p>':"")+
       (meta.publishedDate?'<p><b>'+(lang==="ar"?"تاريخ النشر: ":"Published: ")+'</b>'+esc(meta.publishedDate)+'</p>':"")+
       (meta.description?'<p class="metadata-description">'+esc(meta.description)+'</p>':"")+
