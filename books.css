@@ -6,3 +6,12 @@
 @media(max-width:900px){.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.book-header nav{gap:16px}.orbit-one{right:-180px}.orbit-two{right:-120px}}
 @media(max-width:640px){.book-header{height:66px;padding:0 5vw}.book-header nav{gap:12px}.book-header nav a{font-size:8px}.book-header nav a:first-child{display:none}.brand{font-size:10px}.brand-mark{width:27px;height:27px}.language-toggle{padding:7px 9px}.book-hero{min-height:390px;padding:85px 0 65px}.book-hero h1{font-size:clamp(42px,12vw,62px);letter-spacing:-2px}.hero-description{font-size:12px}.orbit-one{width:270px;height:270px;right:-190px;top:75px}.orbit-two{width:200px;height:200px;right:-150px;top:110px}.section-top{align-items:start;gap:12px}.collection-mark{font-size:7px;margin-top:12px}.catalogue-tools{flex-direction:column}.search-box{height:54px}.sort-box{height:45px;justify-content:space-between}.sort-box select{flex:1}.category-row{gap:6px}.category-chip{padding:8px 10px;font-size:9px}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cover{height:165px}.cover-title{font-size:15px}.card-copy{padding:11px}.card-copy h3{font-size:11px;min-height:44px}.card-author{font-size:9px}.story-section{grid-template-columns:1fr;padding-bottom:70px}.story-art{min-height:220px}.news-row{align-items:start;gap:16px;flex-direction:column}.book-footer{flex-wrap:wrap;gap:15px;font-size:7px}.results-line{font-size:7px}}
 @media(max-width:380px){.book-header nav a{font-size:7px}.book-grid{gap:7px}.cover{height:145px}.cover-title{font-size:13px}.category-chip{padding:7px 8px}}
+
+.detail-overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.76);backdrop-filter:blur(12px)}
+.detail-dialog{position:relative;width:min(620px,100%);max-height:85vh;overflow:auto;padding:32px;border:1px solid rgba(124,245,167,.3);background:linear-gradient(145deg,#101b14,#080e0a);box-shadow:0 30px 100px #000b}
+.detail-close{position:absolute;top:14px;inset-inline-end:15px;width:34px;height:34px;border:1px solid var(--line);background:transparent;color:var(--green);font-size:23px;cursor:pointer}
+.detail-dialog h2{font-size:clamp(23px,4vw,34px);line-height:1.5;margin:18px 35px 24px 0}
+.detail-row{padding:13px 0;border-top:1px solid var(--line)}
+.detail-row small{font:9px var(--mono);color:var(--green);letter-spacing:1px}
+.detail-row p{margin:7px 0 0;color:#c3d2c7;font-size:12px;line-height:1.9;white-space:pre-wrap}
+#totalRecords{color:#6f8477}
