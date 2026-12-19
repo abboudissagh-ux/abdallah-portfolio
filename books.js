@@ -20,7 +20,8 @@
     count.textContent = rows.length.toLocaleString(lang === "ar" ? "ar" : "en");
     $("totalRecords").textContent = "/ " + totalExpected.toLocaleString(lang === "ar" ? "ar" : "en");
     $("activeCategory").textContent = categoryLabels[category] || category;
-    const visibleRows = rows.slice(0, displayLimit);\n    grid.innerHTML = visibleRows.map(b => {
+    const visibleRows = rows.slice(0, displayLimit);
+    grid.innerHTML = visibleRows.map(b => {
       const id = escapeHtml(b.id ?? "");
       const title = escapeHtml(b.title || "عنوان غير متوفر");
       const author = b.author && b.author !== "—" && b.author !== "-" ? escapeHtml(b.author) : (lang === "ar" ? "المؤلف غير محدد" : "Author not listed");
@@ -49,7 +50,8 @@
   }
   grid.addEventListener("click",e=>{const card=e.target.closest(".book-card");if(card){const b=books.find(x=>String(x.id)===card.dataset.id);if(b)openDetail(b)}});
   grid.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const card=e.target.closest(".book-card");if(card){e.preventDefault();const b=books.find(x=>String(x.id)===card.dataset.id);if(b)openDetail(b)}}});
-  search.addEventListener("input",()=>{displayLimit=24;render()}); sort.addEventListener("change",()=>{displayLimit=24;render()});\n  $("loadMore").addEventListener("click",()=>{displayLimit+=24;render()});
+  search.addEventListener("input",()=>{displayLimit=24;render()}); sort.addEventListener("change",()=>{displayLimit=24;render()});
+  $("loadMore").addEventListener("click",()=>{displayLimit+=24;render()});
   $("categoryFilters").addEventListener("click",e=>{const btn=e.target.closest("[data-category]");if(!btn)return;category=btn.dataset.category;displayLimit=24;document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("active",x===btn));render()});
   $("clearFilters").addEventListener("click",()=>{search.value="";category="all";sort.value="original";displayLimit=24;document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("active",x.dataset.category==="all"));render()});
   langButton.addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";langButton.textContent=lang==="ar"?"EN":"عربي";document.querySelectorAll("[data-ar][data-en]").forEach(el=>el.innerHTML=el.dataset[lang]);search.placeholder=search.dataset[lang+"Placeholder"];render()});
