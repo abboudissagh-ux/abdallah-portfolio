@@ -256,3 +256,32 @@ body:before{
 .sound-toggle{color:var(--accent-cyan)}
 ::selection{background:rgba(181,154,255,.3);color:#fff}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Final tone adjustment — preserve the colorful accents, deepen the surfaces */
+:root{
+  --bg:#03050a;
+  --panel:rgba(8,12,22,.88);
+  --panel2:rgba(10,15,27,.84);
+  --text:#e7edfa;
+}
+body:before{
+  background:
+    radial-gradient(ellipse at 78% 8%,rgba(31,78,132,.12),transparent 43%),
+    radial-gradient(ellipse at 8% 58%,rgba(75,43,125,.085),transparent 44%),
+    radial-gradient(ellipse at 78% 88%,rgba(18,99,94,.065),transparent 40%);
+}
+.site-header{background:rgba(3,5,11,.9)}
+.panel{background:linear-gradient(145deg,rgba(12,18,32,.84),rgba(6,10,19,.91))}
+.fact-card,.contact-link{background:rgba(8,13,24,.86)}
+.visual-frame{background:rgba(8,13,24,.84)}
+.floating-chip{background:rgba(9,15,26,.88)}
+.project-visual,.visual-network,.visual-terminal,.visual-soc,.visual-assistant,.visual-crypto{background-color:#070d18}
+.terminal-window,.soc-dashboard{background:rgba(7,12,22,.9)}
+.network-node{background:rgba(7,17,31,.94)}
+.recognition{background:linear-gradient(120deg,rgba(10,18,34,.9),rgba(15,10,29,.88))}
+.intro{background:#02040a}
+.intro-shade{
+  background:linear-gradient(90deg,rgba(2,4,9,.82),rgba(2,4,9,.48)),
+  linear-gradient(0deg,rgba(2,4,9,.86),transparent 70%);
+}
