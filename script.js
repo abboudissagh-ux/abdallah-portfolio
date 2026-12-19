@@ -34,6 +34,68 @@
     sound.textContent = video.muted ? "SOUND OFF" : "SOUND ON";
   });
 
+
+  // Local interactive career terminal: commands only render portfolio information.
+  const output = document.getElementById("consoleOutput");
+  const form = document.getElementById("consoleForm");
+  const commandInput = document.getElementById("consoleInput");
+  const commandData = {
+    help: ["AVAILABLE COMMANDS", "about       — profile and approach", "skills      — technical focus areas", "experience  — training and work path", "projects    — selected technical work", "contact     — ways to connect", "clear       — clear terminal output"],
+    about: ["PROFILE / ABDALLAH GHARAIBEH", "Cybersecurity graduate based in Irbid, Jordan.", "Focused on SOC operations, digital forensics and offensive security practice.", "I value careful investigation, responsible testing and clear technical documentation."],
+    skills: ["TECHNICAL FOCUS", "OFFENSIVE  / Nmap · Burp Suite · Metasploit · network reconnaissance", "SOC & DETECTION  / Wazuh · Splunk · Sysmon · alert investigation", "DFIR  / Autopsy · FTK Imager · Volatility · Windows artifacts", "SCRIPTING & DATA  / Python · Bash · SQL · Excel · Tableau", "Exposure and proficiency vary; these reflect training and practical lab use."],
+    experience: ["EXPERIENCE / LEARNING PATH", "Freelance — Cybersecurity Instructor & Trainer", "DarbTech — Cyber Operations & Digital Forensics training (ongoing)", "GreenCircle — SOC Analyst Tier 1 practical on-the-job training", "GreenCircle — Penetration Testing practical training", "Correlation One — Advanced Data Analytics training"],
+    projects: ["SELECTED PROJECTS", "01 / AI-Powered Network Monitoring & Threat Detection — concept", "02 / Automated Vulnerability Scanner — Python tool", "03 / SOC Monitoring Lab — Wazuh, Security Onion, Sysmon", "04 / AI Cybersecurity Assistant — terminal prototype concept", "05 / Hybrid Encryption Tool — educational cryptography project", "Use the Projects section below for full descriptions."],
+    contact: ["ESTABLISH CONTACT", "Email: abboudissagh@gmail.com", "Phone: +962 772 376 383", "GitHub: github.com/abboudissagh-ux", "TryHackMe: tryhackme.com/p/abboudgh"]
+  };
+  const runCommand = (raw) => {
+    if (!output) return;
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd) return;
+    if (cmd === "clear") { output.innerHTML = '<p class="console-muted">Terminal cleared. Type <b>help</b> to continue.</p>'; return; }
+    const lines = commandData[cmd];
+    const echo = document.createElement("p");
+    echo.innerHTML = '<span class="console-prompt">abdallah@sec:~$</span> ';
+    const commandText = document.createElement("span");
+    commandText.textContent = raw.trim();
+    echo.appendChild(commandText);
+    output.appendChild(echo);
+    if (!lines) {
+      const error = document.createElement("div");
+      error.className = "console-result";
+      error.textContent = "Command not found: " + cmd + ". Type help to see available commands.";
+      output.appendChild(error);
+    } else {
+      const result = document.createElement("div");
+      result.className = "console-result";
+      lines.forEach((line, index) => {
+        if (index === 0) {
+          const strong = document.createElement("strong");
+          strong.textContent = line;
+          result.appendChild(strong);
+        } else {
+          const row = document.createElement("div");
+          row.textContent = line;
+          result.appendChild(row);
+        }
+      });
+      output.appendChild(result);
+    }
+    output.scrollTop = output.scrollHeight;
+  };
+  if (form) form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    runCommand(commandInput.value);
+    commandInput.value = "";
+    commandInput.focus();
+  });
+  document.querySelectorAll("[data-command]").forEach(button => {
+    button.addEventListener("click", () => {
+      const cmd = button.dataset.command;
+      runCommand(cmd);
+      if (commandInput) commandInput.focus();
+    });
+  });
+
   const langSwitch = document.getElementById("langSwitch");
   let language = "en";
   const setLanguage = (next) => {
