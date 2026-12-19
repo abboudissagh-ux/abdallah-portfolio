@@ -33,24 +33,24 @@
       <div class="section-top"><div><span class="section-index">01 / CATALOGUE</span><h2 data-en="Explore the <em>collection.</em>" data-ar="تصفّح <em>المجموعة.</em>">تصفّح <em>المجموعة.</em></h2></div><span class="collection-mark">BOOKS / INDEX</span></div>
       <div class="catalogue-tools">
         <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث بالعنوان أو المؤلف أو الكلمات المفتاحية..." data-en-placeholder="Search title, author or keywords..." data-ar-placeholder="ابحث بالعنوان أو المؤلف أو الكلمات المفتاحية..."><kbd>⌘ K</kbd></label>
-        <label class="sort-box"><span data-en="SORT" data-ar="ترتيب">ترتيب</span><select id="sortSelect"><option value="original">ترتيب الفهرس</option><option value="title-asc">العنوان: أ–ي</option><option value="title-desc">العنوان: ي–أ</option><option value="author-asc">المؤلف: أ–ي</option></select></label>
+        <label class="sort-box"><span data-en="SORT" data-ar="ترتيب">ترتيب</span><select id="sortSelect"><option value="original" data-en="Catalogue order" data-ar="ترتيب الفهرس">ترتيب الفهرس</option><option value="title-asc" data-en="Title: A–Z" data-ar="العنوان: أ–ي">العنوان: أ–ي</option><option value="title-desc" data-en="Title: Z–A" data-ar="العنوان: ي–أ">العنوان: ي–أ</option><option value="author-asc" data-en="Author: A–Z" data-ar="المؤلف: أ–ي">المؤلف: أ–ي</option></select></label>
       </div>
       <div class="category-row" id="categoryFilters" aria-label="Book categories">
-        <button class="category-chip active" data-category="all">الكل <small>ALL</small></button>
-        <button class="category-chip" data-category="أدب">أدب</button>
-        <button class="category-chip" data-category="روايات">روايات</button>
-        <button class="category-chip" data-category="تاريخ">تاريخ</button>
-        <button class="category-chip" data-category="سياسي">سياسي</button>
-        <button class="category-chip" data-category="ثقافة عامة">ثقافة عامة</button>
-        <button class="category-chip" data-category="متفرقات">متفرقات</button>
-        <button class="category-chip" data-category="دينية">دينية</button>
+        <button class="category-chip active" data-category="all" data-en="All" data-ar="الكل">الكل</button>
+        <button class="category-chip" data-category="أدب" data-en="Literature" data-ar="أدب">أدب</button>
+        <button class="category-chip" data-category="روايات" data-en="Novels" data-ar="روايات">روايات</button>
+        <button class="category-chip" data-category="تاريخ" data-en="History" data-ar="تاريخ">تاريخ</button>
+        <button class="category-chip" data-category="سياسي" data-en="Politics" data-ar="سياسي">سياسي</button>
+        <button class="category-chip" data-category="ثقافة عامة" data-en="General culture" data-ar="ثقافة عامة">ثقافة عامة</button>
+        <button class="category-chip" data-category="متفرقات" data-en="Miscellaneous" data-ar="متفرقات">متفرقات</button>
+        <button class="category-chip" data-category="دينية" data-en="Religion" data-ar="دينية">دينية</button>
       </div>
       <div class="results-line"><span id="resultsCount">—</span><span data-en="MATCHING RECORDS" data-ar="نتائج مطابقة">نتائج مطابقة</span><span id="totalRecords">/ 1,377</span><span class="results-rule"></span><span id="activeCategory">كل التصنيفات</span></div>
       <div id="bookGrid" class="book-grid" aria-live="polite"></div>
       <button id="loadMore" class="load-more" hidden>عرض المزيد من الكتب <span>↓</span></button>
-      <div id="emptyState" class="empty-state" hidden><span class="empty-icon">⌕</span><h3>لا توجد نتائج مطابقة</h3><p>جرّب تغيير عبارة البحث أو التصنيف.</p><button id="clearFilters">مسح عوامل التصفية</button></div>
-      <div id="loadingState" class="loading-state"><span class="loader"></span><p>جاري تحميل فهرس الكتب...</p></div>
-      <div id="dataState" class="data-state" hidden><b>الفهرس قيد التجهيز</b><p>واجهة المعرض جاهزة. يجري الآن استيراد السجلات الأصلية كاملة مع الحفاظ على العناوين والمؤلفين والملاحظات والمصادر.</p></div>
+      <div id="emptyState" class="empty-state" hidden><span class="empty-icon">⌕</span><h3 data-en="No matching results" data-ar="لا توجد نتائج مطابقة">لا توجد نتائج مطابقة</h3><p data-en="Try changing your search or category." data-ar="جرّب تغيير عبارة البحث أو التصنيف.">جرّب تغيير عبارة البحث أو التصنيف.</p><button id="clearFilters" data-en="Clear filters" data-ar="مسح عوامل التصفية">مسح عوامل التصفية</button></div>
+      <div id="loadingState" class="loading-state"><span class="loader"></span><p data-en="Loading the book catalogue..." data-ar="جاري تحميل فهرس الكتب...">جاري تحميل فهرس الكتب...</p></div>
+      <div id="dataState" class="data-state" hidden><b data-en="Catalogue is being prepared" data-ar="الفهرس قيد التجهيز">الفهرس قيد التجهيز</b><p data-en="The gallery interface is ready. The original records are being imported with their titles, authors, notes and sources preserved." data-ar="واجهة المعرض جاهزة. يجري الآن استيراد السجلات الأصلية كاملة مع الحفاظ على العناوين والمؤلفين والملاحظات والمصادر.">واجهة المعرض جاهزة. يجري الآن استيراد السجلات الأصلية كاملة مع الحفاظ على العناوين والمؤلفين والملاحظات والمصادر.</p></div>
     </section>
 
     <section class="story-section" id="story">
