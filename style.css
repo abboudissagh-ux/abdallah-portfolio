@@ -161,3 +161,98 @@ body:before{
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* ABDALLAH.SEC — deeper midnight palette + controlled color accents */
+:root{
+  --bg:#05070d;
+  --panel:rgba(12,17,29,.82);
+  --panel2:rgba(15,22,37,.78);
+  --line:rgba(135,165,210,.16);
+  --muted:#a1aec4;
+  --text:#edf2ff;
+  --green:#72e5c2;
+  --green2:#45cbb1;
+  --accent-cyan:#69cfff;
+  --accent-violet:#b59aff;
+  --accent-amber:#f2c477;
+  --accent-rose:#ff91b5;
+}
+body{background:var(--bg);color:var(--text)}
+body:before{
+  background:
+    radial-gradient(ellipse at 78% 8%,rgba(39,104,166,.17),transparent 42%),
+    radial-gradient(ellipse at 8% 58%,rgba(102,65,157,.12),transparent 43%),
+    radial-gradient(ellipse at 78% 88%,rgba(28,139,130,.09),transparent 38%);
+}
+.site-header{background:rgba(5,8,16,.82);border-bottom-color:rgba(135,165,210,.13)}
+.panel{background:linear-gradient(145deg,rgba(17,25,43,.86),rgba(9,14,26,.88));border-color:rgba(135,165,210,.16)}
+.fact-card,.contact-link{background:rgba(13,20,35,.78);border-color:rgba(135,165,210,.15)}
+.visual-frame{background:rgba(12,18,31,.78);border-color:rgba(105,207,255,.22)}
+.portrait-wrap{background:linear-gradient(145deg,#17263a,#070b14)}
+.portrait-wrap img{filter:contrast(1.06) saturate(.78);opacity:.96}
+.portrait-overlay{background:linear-gradient(0deg,rgba(4,7,14,.52),transparent 50%),linear-gradient(125deg,rgba(105,207,255,.08),transparent 55%)}
+.hero h1 em,.section-heading h2 em,.contact-top h2 em{
+  background:linear-gradient(100deg,#72e5c2 5%,#69cfff 52%,#b59aff 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.overline,.section-index,.micro-label{color:var(--accent-cyan)}
+.hero-role,.availability i,.live-dot,.green{color:var(--green)}
+.hero-name strong{color:#d9e5ff}
+.hero-description,.section-heading>p,.contact-top>p,.about-main p,
+.skill-card>p,.timeline-content ul,.project-info p,.recognition p,
+.practical-strip p{color:#b1bdd2}
+.main-nav a:hover,.button-ghost:hover,.contact-link:hover strong{color:var(--accent-cyan)}
+.brand-mark,.lang-switch{color:var(--accent-cyan);border-color:rgba(105,207,255,.25)}
+.availability{border-color:rgba(105,207,255,.22);background:rgba(105,207,255,.055);color:#b9dfff}
+.availability i,.live-dot{background:var(--green);box-shadow:0 0 9px rgba(114,229,194,.35)}
+.button-primary,.header-cta{background:linear-gradient(105deg,#72e5c2,#69cfff);color:#06111a}
+.button-primary:hover,.header-cta:hover{background:linear-gradient(105deg,#9bf0d7,#91ddff)}
+.button-ghost{border-color:rgba(181,154,255,.28);color:#d8d0ff}
+.hero-meta span:first-child,.scroll-mark{color:var(--accent-cyan)}
+.ticker{background:rgba(105,207,255,.025);border-color:rgba(135,165,210,.12)}
+.ticker b{color:var(--accent-violet)}
+.ticker span{color:#b4c4dd}
+.fact-card small,.education-card small,.edu-status{color:var(--accent-cyan)}
+.quote-card{background:linear-gradient(125deg,rgba(181,154,255,.10),rgba(105,207,255,.045));border-color:rgba(181,154,255,.20)}
+.quote-card>span{color:var(--accent-violet)}
+.skill-head b{color:var(--accent-cyan)}
+.skill-card:nth-child(3n+2) .skill-head b{color:var(--accent-violet)}
+.skill-card:nth-child(3n) .skill-head b{color:var(--accent-amber)}
+.about-tags span,.skill-list span,.project-tags span{color:#c5d8ef;border-color:rgba(105,207,255,.18);background:rgba(105,207,255,.035)}
+.about-tags span:nth-child(3n+2),.skill-list span:nth-child(3n+2),.project-tags span:nth-child(3n+2){border-color:rgba(181,154,255,.22);color:#d5c8ff;background:rgba(181,154,255,.045)}
+.about-tags span:nth-child(3n),.skill-list span:nth-child(3n),.project-tags span:nth-child(3n){border-color:rgba(242,196,119,.20);color:#f0d6a7;background:rgba(242,196,119,.035)}
+.timeline:before{background:linear-gradient(var(--accent-cyan),rgba(181,154,255,.12))}
+.timeline-marker{border-color:var(--accent-cyan);box-shadow:0 0 10px rgba(105,207,255,.22)}
+.type-label{color:var(--accent-violet);background:rgba(181,154,255,.09);border-color:rgba(181,154,255,.2)}
+.edu-icon{color:var(--accent-violet);border-color:rgba(181,154,255,.28);background:rgba(181,154,255,.045)}
+.project-meta{color:var(--accent-cyan)}
+.project-meta span:last-child{color:#aebbd2}
+.project-visual,.visual-network,.visual-terminal,.visual-soc,.visual-assistant,.visual-crypto{background-color:#0b1220}
+.network-node{color:var(--accent-cyan);border-color:rgba(105,207,255,.32);background:rgba(12,25,42,.9)}
+.network-lines{background:linear-gradient(32deg,transparent 49.7%,rgba(105,207,255,.20) 50%,transparent 50.3%),linear-gradient(145deg,transparent 49.7%,rgba(181,154,255,.18) 50%,transparent 50.3%);background-size:100% 100%}
+.terminal-window code{color:#b9c9df}
+.terminal-window code b,.soc-stats strong,.soc-top i{color:var(--accent-cyan)}
+.terminal-window code span{color:var(--accent-violet)}
+.soc-wave{color:var(--accent-green,var(--green))}
+.assistant-orb{color:var(--accent-violet);border-color:rgba(181,154,255,.55);box-shadow:0 0 32px rgba(181,154,255,.13)}
+.assistant-orb span{color:var(--accent-cyan);border-color:rgba(105,207,255,.2)}
+.crypto-lock{color:var(--accent-amber)}
+.crypto-label{color:#d5deef}
+.crypto-label span{color:var(--accent-cyan)}
+.practical-strip b,.strip-icon{color:var(--accent-cyan)}
+.recognition{background:linear-gradient(120deg,rgba(18,29,49,.88),rgba(24,18,43,.82));border:1px solid rgba(135,165,210,.16)}
+.trophy{color:var(--accent-amber);background:rgba(242,196,119,.07);border-color:rgba(242,196,119,.24)}
+.recognition h2 em{color:var(--accent-amber)}
+.recognition-stamp strong{color:var(--accent-cyan)}
+.contact-link small,.contact-link b{color:var(--accent-cyan)}
+.contact-link:hover{border-color:rgba(105,207,255,.35);background:rgba(105,207,255,.055)}
+.site-footer>span:last-child i{color:var(--accent-violet)}
+.intro{background:#030610}
+.intro-kicker,.intro-caption{color:#b7d9f3}
+.intro-wordmark span{background:linear-gradient(100deg,#72e5c2,#69cfff,#b59aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro-progress i{background:linear-gradient(90deg,#72e5c2,#69cfff,#b59aff)}
+.skip-intro,.sound-toggle{border-color:rgba(105,207,255,.25)}
+.sound-toggle{color:var(--accent-cyan)}
+::selection{background:rgba(181,154,255,.3);color:#fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
