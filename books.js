@@ -99,7 +99,7 @@
   langButton.addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";langButton.textContent=lang==="ar"?"EN":"عربي";document.querySelectorAll("[data-ar][data-en]").forEach(el=>el.innerHTML=el.dataset[lang]);search.placeholder=search.dataset[lang+"Placeholder"];render()});
   document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search.focus()}});
   document.querySelectorAll(".brand-logo").forEach(img=>img.addEventListener("error",()=>{img.hidden=true;const fallback=img.parentElement.querySelector(".brand-fallback");if(fallback)fallback.style.display="block"}));
-  fetch("books.json").then(r=>{if(!r.ok)throw new Error("catalogue not found");return r.json()}).then(payload=>{
+  fetch("book-metadata.json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(extra=>{Object.assign(metadataCache,extra);return fetch("books.json")}).then(r=>{if(!r.ok)throw new Error("catalogue not found");return r.json()}).then(payload=>{
     books=Array.isArray(payload)?payload:(payload.books||[]);totalExpected=payload.totalExpected||books.length;loading.hidden=true;
     if(!books.length){dataState.hidden=false;return}render();
     const id=new URLSearchParams(location.search).get("book");if(id){const b=books.find(x=>String(x.id)===id);if(b)openDetail(b)}
