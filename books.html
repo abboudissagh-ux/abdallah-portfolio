@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070b09">
+  <meta name="description" content="Book Gallery — a browsable catalogue of 1,377 book records.">
+  <title>Book Gallery — ABDALLAH.SEC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="books.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="book-header">
+    <a class="brand" href="index.html"><span class="brand-mark">A<span>.</span></span><span>ABDALLAH<span class="green">.SEC</span></span></a>
+    <nav><a href="index.html" data-en="Portfolio" data-ar="الملف الشخصي">الملف الشخصي</a><a class="active" href="#catalogue" data-en="Book Gallery" data-ar="معرض الكتب">معرض الكتب</a><a href="#story" data-en="Our Story" data-ar="عن المعرض">عن المعرض</a><a href="#news" data-en="News" data-ar="الأخبار">الأخبار</a></nav>
+    <button id="languageToggle" class="language-toggle">EN</button>
+  </header>
+
+  <main>
+    <section class="book-hero">
+      <div class="hero-kicker"><i></i><span data-en="A CURATED CATALOGUE · 2026" data-ar="فهرس كتب · 2026">فهرس كتب · 2026</span></div>
+      <p class="hero-index">ABDALLAH.SEC / LIBRARY_001</p>
+      <h1 data-en="Ideas worth <em>exploring.</em>" data-ar="مساحة للأفكار، <em>والمعرفة.</em>">مساحة للأفكار، <em>والمعرفة.</em></h1>
+      <p class="hero-description" data-en="Explore a growing catalogue across literature, history, politics, culture and more. Search titles, authors and subjects." data-ar="استكشف فهرساً يضم عناوين في الأدب والتاريخ والسياسة والثقافة ومجالات أخرى. ابحث بالعنوان أو المؤلف أو الموضوع.">استكشف فهرساً يضم عناوين في الأدب والتاريخ والسياسة والثقافة ومجالات أخرى. ابحث بالعنوان أو المؤلف أو الموضوع.</p>
+      <a class="back-link" href="index.html">← <span data-en="BACK TO PORTFOLIO" data-ar="العودة إلى الملف الشخصي">العودة إلى الملف الشخصي</span></a>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    </section>
+
+    <section class="catalogue-section" id="catalogue">
+      <div class="section-top"><div><span class="section-index">01 / CATALOGUE</span><h2 data-en="Explore the <em>collection.</em>" data-ar="تصفّح <em>المجموعة.</em>">تصفّح <em>المجموعة.</em></h2></div><span class="collection-mark">BOOKS / INDEX</span></div>
+      <div class="catalogue-tools">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث بالعنوان أو المؤلف أو الكلمات المفتاحية..." data-en-placeholder="Search title, author or keywords..." data-ar-placeholder="ابحث بالعنوان أو المؤلف أو الكلمات المفتاحية..."><kbd>⌘ K</kbd></label>
+        <label class="sort-box"><span data-en="SORT" data-ar="ترتيب">ترتيب</span><select id="sortSelect"><option value="original">ترتيب الفهرس</option><option value="title-asc">العنوان: أ–ي</option><option value="title-desc">العنوان: ي–أ</option><option value="author-asc">المؤلف: أ–ي</option></select></label>
+      </div>
+      <div class="category-row" id="categoryFilters" aria-label="Book categories">
+        <button class="category-chip active" data-category="all">الكل <small>ALL</small></button>
+        <button class="category-chip" data-category="أدب">أدب</button>
+        <button class="category-chip" data-category="روايات">روايات</button>
+        <button class="category-chip" data-category="تاريخ">تاريخ</button>
+        <button class="category-chip" data-category="سياسي">سياسي</button>
+        <button class="category-chip" data-category="ثقافة عامة">ثقافة عامة</button>
+        <button class="category-chip" data-category="متفرقات">متفرقات</button>
+        <button class="category-chip" data-category="دينية">دينية</button>
+      </div>
+      <div class="results-line"><span id="resultsCount">—</span><span data-en="CATALOGUE RECORDS" data-ar="سجلات الفهرس">سجلات الفهرس</span><span class="results-rule"></span><span id="activeCategory">كل التصنيفات</span></div>
+      <div id="bookGrid" class="book-grid" aria-live="polite"></div>
+      <div id="emptyState" class="empty-state" hidden><span class="empty-icon">⌕</span><h3>لا توجد نتائج مطابقة</h3><p>جرّب تغيير عبارة البحث أو التصنيف.</p><button id="clearFilters">مسح عوامل التصفية</button></div>
+      <div id="loadingState" class="loading-state"><span class="loader"></span><p>جاري تحميل فهرس الكتب...</p></div>
+      <div id="dataState" class="data-state" hidden><b>الفهرس قيد التجهيز</b><p>واجهة المعرض جاهزة. يجري الآن استيراد السجلات الأصلية كاملة مع الحفاظ على العناوين والمؤلفين والملاحظات والمصادر.</p></div>
+    </section>
+
+    <section class="story-section" id="story">
+      <div class="story-panel"><span class="section-index">02 / OUR STORY</span><h2 data-en="A catalogue built around <em>curiosity.</em>" data-ar="فهرس يبدأ من <em>حب المعرفة.</em>">فهرس يبدأ من <em>حب المعرفة.</em></h2><p data-en="This gallery is designed as a reading and discovery space. Each entry keeps its original catalogue details, including volume information and uncertain readings where provided." data-ar="صُمم هذا المعرض ليكون مساحة للتصفح واكتشاف المعرفة. يحتفظ كل سجل بتفاصيله الأصلية، بما فيها أرقام الأجزاء والمجلدات والقراءات غير المؤكدة كما وردت.">صُمم هذا المعرض ليكون مساحة للتصفح واكتشاف المعرفة. يحتفظ كل سجل بتفاصيله الأصلية، بما فيها أرقام الأجزاء والمجلدات والقراءات غير المؤكدة كما وردت.</p><span class="story-signature">READ · DISCOVER · CONNECT</span></div>
+      <div class="story-art"><div class="book-stack"><i></i><i></i><i></i><i></i><i></i></div><span>KNOWLEDGE<br>HAS NO<br>FINISH LINE.</span></div>
+    </section>
+
+    <section class="news-section" id="news"><div class="section-index">03 / NEWS &amp; UPDATES</div><div class="news-row"><div><h2 data-en="Notes from the <em>library.</em>" data-ar="أخبار <em>المعرض.</em>">أخبار <em>المعرض.</em></h2><p data-en="Updates and additions will appear here as the catalogue grows." data-ar="ستظهر هنا التحديثات والإضافات الجديدة على الفهرس.">ستظهر هنا التحديثات والإضافات الجديدة على الفهرس.</p></div><span class="news-status"><i></i> CATALOGUE IN PROGRESS</span></div></section>
+  </main>
+  <footer class="book-footer"><a class="brand" href="index.html"><span class="brand-mark">A<span>.</span></span><span>ABDALLAH<span class="green">.SEC</span></span></a><span>© 2026 ABDALLAH GHARAIBEH</span><a href="#catalogue">BACK TO TOP ↑</a></footer>
+  <script src="books.js"></script>
+</body>
+</html>
