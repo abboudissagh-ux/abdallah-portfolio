@@ -96,6 +96,23 @@
     });
   });
 
+
+  // Add compact, colour-coded visual marks to each tool chip.
+  const toolMarks = {
+    "Nmap":"⌖","Metasploit":"⚡","Burp Suite":"◈","SQLmap":"⌘","Hydra":"♜","Gobuster":"⌕","Responder":"↯","Zenmap":"◎",
+    "Wazuh":"◉","Splunk":"▥","QRadar":"◌","Security Onion":"⬡","Suricata":"✳","Snort":"⌁","OSSEC":"◍","Sysmon":"⌘",
+    "Autopsy":"⌕","FTK Imager":"▧","Volatility":"◒","KAPE":"▣","ExifTool":"◇","Event Viewer":"▤","Wireshark":"≋",
+    "Python":"◆","Bash":"$_","SQL":"▦","C":"C","Excel":"▤","Tableau":"▥",
+    "ISO/IEC 27001":"✓","NIST":"⬡","SOC Operations":"◉","Incident Response":"↯"
+  };
+  document.querySelectorAll(".skill-list span").forEach((chip) => {
+    const symbol = document.createElement("span");
+    symbol.className = "tool-symbol";
+    symbol.setAttribute("aria-hidden", "true");
+    symbol.textContent = toolMarks[chip.textContent.trim()] || "◆";
+    chip.prepend(symbol);
+  });
+
   const langSwitch = document.getElementById("langSwitch");
   let language = "en";
   const setLanguage = (next) => {
